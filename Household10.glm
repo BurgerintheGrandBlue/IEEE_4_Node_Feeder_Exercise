@@ -1,0 +1,16 @@
+//Selected households are __, __, __
+
+//House 1 (using household 10 data)
+
+object triplex_meter {
+    name household_10_meter
+    phases CS
+    nominal_voltage 120 V;
+}
+
+
+clock {
+	timezone PST8PDT;
+	starttime '2025-09-01 00:00:00';
+	stoptime '2025-09-01 23:59:00';
+}

@@ -9,3 +9,46 @@ module powerflow {
 #include "InputFiles/Household57.glm
 #include "InputFiles/Household99.glm
 \\ may need one for the transformer 
+
+module tape;
+
+object transformer_configuration {
+	name xfmr_config;
+	connect_type SINGLE_PHASE_CENTER_TAPPED;
+	install_type POLETOP;
+	primary_voltage 7200 V;
+	secondary_voltage 120 V;          // 120 V leg-to-neutral; 240 V leg-to-leg
+	power_rating ${XFMR_KVA} kVA;
+	powerC_rating ${XFMR_KVA} kVA;
+	resistance 0.01;
+	reactance 0.06;
+}
+
+object node {
+	name source_bus;
+	phases CN;
+	nominal_voltage 7200 V;
+	bustype SWING;
+}
+
+object transformer {
+	name xfmr;
+	phases CS;
+	from source_bus;
+	to secondary_bus;
+	configuration xfmr_config;
+}
+
+object triplex_node {
+	name secondary_bus;
+	phases CS;
+	nominal_voltage 120 V;
+}
+
+
+object recorder {
+	parent xfmr;
+	property "power_in,power_out,current_in_A,current_in_B,current_in_C";
+	interval 60;
+	file "outputs/${CASE_NAME}_xfmr${XFMR_KVA}kva_transformer.csv";
+}

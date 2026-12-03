@@ -1,0 +1,6 @@
+module powerflow {
+    solver_method NR;
+    default_maximum_voltage_error 1e-6;
+    NR_iteration_limit 50;
+    NR_superLU_procs 1; //
+}

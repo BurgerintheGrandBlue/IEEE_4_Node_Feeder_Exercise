@@ -1,0 +1,179 @@
+// main run file and main topology
+// include all house input files
+
+
+//Set solver
+#set profiler=1
+module tape;
+module powerflow {
+    solver_method NR;
+    NR_iteration_limit 50;
+};
+
+module generators;
+module residential {
+	implicit_enduses NONE;
+  //implicit_enduses LIGHTS|PLUGS|DISHWASHER|MICROWAVE|FREEZER|REFRIGERATOR|RANGE|CLOTHESWASHER|DRYER;
+};
+
+class player {
+    double value;
+}
+
+//Set time to Portland
+clock {
+    timezone PST8PDT;
+    starttime '2025-09-01 00:00:00';
+	stoptime '2025-09-01 23:59:00';
+}
+
+
+// Include configs
+#include "Config.glm"
+//Topology:
+//Swing node
+
+object node {
+	name Node1;
+	bustype SWING;
+	phases A|B|C;
+	voltage_A +7199.558+0.000j;
+	voltage_B -3599.779-6235.000j;
+	voltage_C -3599.779+6235.000j;
+	nominal_voltage 7199.558;
+}
+
+// T-Line N1-N2
+
+object overhead_line {
+	name Link12;
+	phases A|B|C;
+	from Node1;
+	to Node2;
+	length 2000;
+	configuration LC300;
+	nominal_voltage 7199.558;
+}
+
+//Node 2
+
+object node {
+	name Node2;
+	phases A|B|C;
+	voltage_A +7199.558+0.000j;
+	voltage_B -3599.779-6235.000j;
+	voltage_C -3599.779+6235.000j;
+	nominal_voltage 7199.558;
+}
+
+//7200V-4160V Stepdown Transformer (substation)
+
+object transformer {
+	name substation_transformer;
+	phases A|B|C;
+	from Node2;
+	to substation_meter;
+	configuration XFC400;
+}
+
+//Substation data Meter
+
+object meter {
+      name substation_meter;
+      phases ABCN;
+      nominal_voltage 4160;
+}
+
+// T-Line from Stepdown transformer to Node 3
+
+object overhead_line {
+	name branch;
+	phases A|B|C;
+	from substation_meter;
+	to Node3;
+	length 2000;
+	configuration LC300;
+	nominal_voltage 2401.777;
+}
+
+// Node 3
+
+object node {
+	name Node3;
+	phases A|B|C;
+	voltage_A +2401.777+0.000j;
+	voltage_B -1200.889-2080.000j;
+	voltage_C -1200.889+2080.000j;
+	nominal_voltage 4160;
+}
+
+// T-line from node 3 to node 4
+object overhead_line {
+	name branch1;
+	phases A|B|C;
+	from Node3;
+	to Node4;
+	length 2000;
+	configuration LC300;
+	nominal_voltage 4160;
+}
+
+//Node 4
+
+object node {
+	name Node4;
+	phases A|B|C;
+	voltage_A +2401.777+0.000j;
+	voltage_B -1200.889-2080.000j;
+	voltage_C -1200.889+2080.000j;
+	nominal_voltage 4160;
+}
+
+
+object transformer {
+	name neighborhood_transformer;
+	phases CS; //split phase
+	from Node4;
+	to House_Bus;
+	configuration PoleTop;
+}
+
+object triplex_node {
+	name House_Bus;
+	phases CS;
+	nominal_voltage 120V;
+}
+
+//object triplex_line {
+    //name House_Line_1;
+    //phases CS;
+    //from House_Bus;
+    //to house_1_meter;
+    //length 0 ft;
+    //configuration triplex_line_config;
+//}
+
+//object triplex_line {
+    //name House_Line_2;
+    //phases CS;
+    //from House_Bus;
+    //to house_2_meter;
+    //length 0 ft;
+    //configuration triplex_line_config;
+//}
+
+//object triplex_line {
+    //name House_Line_3;
+    //phases CS;
+    //from House_Bus;
+    //to house_3_meter;
+    //length 0 ft;
+    //configuration triplex_line_config;
+//}
+
+
+//house 1, 2, 3 connections connected to House_Bus
+// include households
+#include "Household1.glm"
+#include "Household2.glm"
+#include "Household3.glm"

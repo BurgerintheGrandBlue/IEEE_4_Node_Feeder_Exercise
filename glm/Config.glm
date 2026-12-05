@@ -1,0 +1,62 @@
+object line_configuration {
+	name LC300;
+	conductor_A OH100;
+	conductor_B OH100;
+	conductor_C OH100;
+	conductor_N OH101;
+	spacing LS200;
+}
+object line_spacing {
+	name LS200;
+	distance_AB 2.5;
+	distance_BC 4.5;
+	distance_AC 7.0;
+	distance_AN 5.656854;
+	distance_BN 4.272002;
+	distance_CN 5.0;
+}
+object overhead_line_conductor {
+	name OH100;
+	geometric_mean_radius 0.0244;
+	resistance 0.306;
+}
+object overhead_line_conductor {
+	name OH101;
+	geometric_mean_radius 0.00814;
+	resistance 0.592;
+}
+object transformer_configuration {
+	name XFC400;
+	connect_type 2;
+	power_rating 6000;
+	primary_voltage 12470;
+	secondary_voltage 4160;
+	resistance 0.01;
+	reactance 0.06;
+}
+object transformer_configuration {
+	name PoleTop;
+	connect_type SINGLE_PHASE_CENTER_TAPPED;
+	power_rating 400;
+	powerC_rating 400;
+	primary_voltage 2400;
+	secondary_voltage 120;
+	resistance 0.01;
+	reactance 0.06;
+}
+object triplex_line_configuration {
+      name triplex_line_config;
+      conductor_1 Name_1_0_AA_triplex;
+      conductor_2 Name_1_0_AA_triplex;
+      conductor_N Name_1_0_AA_triplex;
+      insulation_thickness 0.1;
+      diameter 0.4;
+}
+object triplex_line_conductor {
+      name Name_1_0_AA_triplex;
+      resistance 0.57;
+      geometric_mean_radius 0.0111;
+}
+
+
+

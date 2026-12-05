@@ -1,0 +1,70 @@
+//selected household is 10
+//parent node is House_Bus
+//Triplex objects parameters:
+//line lengths = 0, nominal voltages = 120 Volts
+
+//create house meter
+//relation goes: House_meter -> house -> Water heater = ZIP Loads = EV Charger
+
+object triplex_meter {
+    name house_1_meter;
+    parent House_Bus;
+    phases CS;
+    nominal_voltage 120V;
+}
+object recorder {
+    name House_1_meter_recorder;
+    parent house_1_meter;
+    property "measured_power, measured_voltage_1, measured_voltage_2, measured_voltage_N, measured_current_1, measured_current_2, measured_current_N, measured_real_power, measured_reactive_power";
+    interval 60;
+    file "../outputs/Data/house_1_load_profile.csv";
+}
+
+// house electrical load
+
+object triplex_load {
+    name house_1_load;
+    phases CS;
+    nominal_voltage 120V;
+    parent house_1_meter;
+    
+    object player {
+        name house_1_player;
+        property base_power_12;
+        file "../InputFiles/gld_project_datasets/house_profile_10.csv";
+    };
+}
+
+object house {
+    name house_1;
+    parent house_1_meter;
+
+    heating_system_type NONE;
+    cooling_system_type NONE;
+    auxiliary_system_type NONE;
+    
+
+    //define waterheater
+    object waterheater {
+        name wh1;
+        heat_mode ELECTRIC; //actually default for gridlabd
+        location INSIDE;
+        tank_volume 50 gal; //actually default for gridlabd
+        thermostat_deadband 2 degF;
+        heating_element_capacity 4.5 kW; //actually default for gridlabd
+        tank_UA 3.3;
+        tank_setpoint 120 degF; 
+        inlet_water_temperature 60 degF; //actually default for gridlabd
+        
+        object player {
+            property water_demand; //waterheater property that player applies
+            file "../InputFiles/water_draw_profiles/water_draw_10.csv";
+        };
+        object recorder {
+            name wh1_recorder;
+            property "temperature, is_waterheater_on, demand, actual_load";
+            interval 60;
+            file "../outputs/Data/house_1_waterheater.csv";
+        };
+    };
+}

@@ -15,9 +15,9 @@ object triplex_meter {
 object recorder {
     name House_2_meter_recorder;
     parent house_2_meter;
-    property "measured_power, measured_voltage_1, measured_voltage_2, measured_voltage_N, measured_current_1, measured_current_2, measured_current_N, measured_real_power, measured_reactive_power";
+    property "measured_power, measured_voltage_1, measured_voltage_2, measured_voltage_N, measured_current_1, measured_current_2, measured_current_N, measured_real_power, measured_reactive_power, measured_real_energy, measured_reactive_energy";
     interval 60;
-    file "../outputs/Data/house_2_load_profile.csv";
+    file "../outputs/Data/ZIP_house_2_load_profile.csv";
 }
 
 // house electrical load
@@ -27,10 +27,18 @@ object triplex_load {
     phases CS;
     nominal_voltage 120V;
     parent house_2_meter;
+
+    impedance_fraction_12 ${ZIP_case_Z_frac};
+    current_fraction_12 ${ZIP_case_I_frac};
+    power_fraction_12 ${ZIP_case_P_frac};
+
+    impedance_pf_12 ${PF_value};
+    current_pf_12 ${PF_value};
+    power_pf_12 ${PF_value};
     
     object player {
         name house_2_player;
-        property base_power_12;
+        property base_power_12; //assumed to be in VA so need to convert W to VA
         file "../InputFiles/gld_project_datasets/house_profile_57.csv";
     };
 }
@@ -65,7 +73,7 @@ object house {
             name wh2_recorder;
             property "temperature, is_waterheater_on, demand, actual_load";
             interval 60;
-            file "../outputs/Data/house_2_waterheater.csv";
+            file "../outputs/Data/ZIP_house_2_waterheater.csv";
         };
     };
 }

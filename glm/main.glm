@@ -84,6 +84,14 @@ object meter {
       nominal_voltage 4160;
 }
 
+object recorder {
+    name substation_meter_recorder;
+    parent substation_meter;
+    property "measured_real_power, measured_reactive_power, measured_power, measured_voltage_A, measured_voltage_B, measured_voltage_C, measured_real_energy, measured_reactive_energy";
+    interval 60;
+    file "../outputs/Data/ZIP_substation_meter.csv";
+}
+
 // T-Line from Stepdown transformer to Node 3
 
 object overhead_line {
@@ -138,39 +146,45 @@ object transformer {
 	configuration PoleTop;
 }
 
+object recorder {
+    name neighborhood_xfmr_recorder;
+    parent neighborhood_transformer;
+    property "power_in, power_in_A, power_in_B, power_in_C, power_out, current_in_C, current_out_A, current_out_B";
+    interval 60;
+    file "../outputs/Data/ZIP_neighborhood_transformer.csv";
+}
+
 object triplex_node {
 	name House_Bus;
 	phases CS;
 	nominal_voltage 120V;
 }
 
-//object triplex_line {
-    //name House_Line_1;
-    //phases CS;
-    //from House_Bus;
-    //to house_1_meter;
-    //length 0 ft;
-    //configuration triplex_line_config;
-//}
 
-//object triplex_line {
-    //name House_Line_2;
-    //phases CS;
-    //from House_Bus;
-    //to house_2_meter;
-    //length 0 ft;
-    //configuration triplex_line_config;
-//}
+//Define 4 cases: Z, I, P, ZIP and PF
+//cases will be ran individually so the non used ones are commented out
+//File save names will be updated accordingly
+#define PF_value=0.95
 
-//object triplex_line {
-    //name House_Line_3;
-    //phases CS;
-    //from House_Bus;
-    //to house_3_meter;
-    //length 0 ft;
-    //configuration triplex_line_config;
-//}
+// Z load values
+#define Z_case_Z_frac=1
+#define Z_case_I_frac=0
+#define Z_case_P_frac=0
 
+// I load values
+#define I_case_Z_frac=0
+#define I_case_I_frac=1
+#define I_case_P_frac=0
+
+// P load values
+#define P_case_Z_frac=0
+#define P_case_I_frac=0
+#define P_case_P_frac=1
+
+// ZIP 
+#define ZIP_case_Z_frac=0.4
+#define ZIP_case_I_frac=0.3
+#define ZIP_case_P_frac=0.3
 
 //house 1, 2, 3 connections connected to House_Bus
 // include households

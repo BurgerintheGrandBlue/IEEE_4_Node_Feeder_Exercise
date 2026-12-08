@@ -53,7 +53,7 @@ object house {
     
 
     //define waterheater
-    object waterheater {
+    object a {
         name wh1;
         heat_mode ELECTRIC; //actually default for gridlabd
         location INSIDE;

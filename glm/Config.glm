@@ -66,27 +66,27 @@ object triplex_line_conductor {
 // sqrt(0.02**2+0.014**2) is 0.0244
 
 
-//object transformer_configuration {
-	//name PoleTop;
-	//connect_type SINGLE_PHASE_CENTER_TAPPED;
-	//power_rating 15;
-	//powerC_rating 15;
-	//primary_voltage 2400;
-	//secondary_voltage 120;
-	//resistance 0.014; //new resistance value pu for 15 kva transformer
-	//reactance 0.0244; //new resistance value pu for 15kva transformer
-//}
+object transformer_configuration {
+	name PoleTop;
+	connect_type SINGLE_PHASE_CENTER_TAPPED;
+	power_rating 15;
+	powerC_rating 15;
+	primary_voltage 2400;
+	secondary_voltage 120;
+	resistance 0.014; //new resistance value pu for 15 kva transformer
+	reactance 0.0244; //new resistance value pu for 15kva transformer
+}
 
 //10KVA transformer
 //resistance 
 
-object transformer_configuration {
-	name PoleTop;
-	connect_type SINGLE_PHASE_CENTER_TAPPED;
-	power_rating 10;
-	powerC_rating 10;
-	primary_voltage 2400;
-	secondary_voltage 120;
-	resistance 0.0084; //new resistance value pu for 10kva transformer
-	reactance 0.0217; //new resistance value pu for 10kva transformer
-}
+//object transformer_configuration {
+	//name PoleTop;
+	//connect_type SINGLE_PHASE_CENTER_TAPPED;
+	//power_rating 10;
+	//powerC_rating 10;
+	//primary_voltage 2400;
+	//secondary_voltage 120;
+	//resistance 0.0084; //new resistance value pu for 10kva transformer
+	//reactance 0.0217; //new resistance value pu for 10kva transformer
+//}

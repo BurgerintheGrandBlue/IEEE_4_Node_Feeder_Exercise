@@ -17,7 +17,7 @@ object recorder {
     parent house_3_meter;
     property "measured_power, measured_voltage_1, measured_voltage_2, measured_voltage_N, measured_current_1, measured_current_2, measured_current_N, measured_real_power, measured_reactive_power, measured_real_energy, measured_reactive_energy";
     interval 60;
-    file "../outputs/Data/10KVA_Case/ZIP_house_3_load_profile.csv";
+    file "../outputs/Data/15KVA_Case/Z_house_3_load_profile.csv";
 }
 
 // house electrical load
@@ -28,9 +28,9 @@ object triplex_load {
     nominal_voltage 120V;
     parent house_3_meter;
 
-    impedance_fraction_12 ${ZIP_case_Z_frac};
-    current_fraction_12 ${ZIP_case_I_frac};
-    power_fraction_12 ${ZIP_case_P_frac};
+    impedance_fraction_12 ${Z_case_Z_frac};
+    current_fraction_12 ${Z_case_I_frac};
+    power_fraction_12 ${Z_case_P_frac};
 
     impedance_pf_12 ${PF_value};
     current_pf_12 ${PF_value};
@@ -73,7 +73,7 @@ object house {
             name wh3_recorder;
             property "temperature, is_waterheater_on, demand, actual_load";
             interval 60;
-            file "../outputs/Data/10KVA_Case/ZIP_house_3_waterheater.csv";
+            file "../outputs/Data/15KVA_Case/Z_house_3_waterheater.csv";
         };
     };
 }

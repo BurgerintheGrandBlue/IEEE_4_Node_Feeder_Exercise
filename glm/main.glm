@@ -89,7 +89,7 @@ object recorder {
     parent substation_meter;
     property "measured_real_power, measured_reactive_power, measured_power, measured_voltage_A, measured_voltage_B, measured_voltage_C, measured_real_energy, measured_reactive_energy";
     interval 60;
-    file "../outputs/Data/P_substation_meter.csv";
+    file "../outputs/Data/10KVA_Case/ZIP_substation_meter.csv";
 }
 
 // T-Line from Stepdown transformer to Node 3
@@ -151,7 +151,7 @@ object recorder {
     parent neighborhood_transformer;
     property "power_in, power_in_A, power_in_B, power_in_C, power_out, current_in_C, current_out_A, current_out_B";
     interval 60;
-    file "../outputs/Data/P_neighborhood_transformer.csv";
+    file "../outputs/Data/10KVA_Case/ZIP_neighborhood_transformer.csv";
 }
 
 object triplex_node {

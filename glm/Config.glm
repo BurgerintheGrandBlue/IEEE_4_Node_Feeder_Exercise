@@ -34,16 +34,16 @@ object transformer_configuration {
 	resistance 0.01;
 	reactance 0.06;
 }
-object transformer_configuration {
-	name PoleTop;
-	connect_type SINGLE_PHASE_CENTER_TAPPED;
-	power_rating 400;
-	powerC_rating 400;
-	primary_voltage 2400;
-	secondary_voltage 120;
-	resistance 0.01;
-	reactance 0.06;
-}
+//object transformer_configuration {
+	//name PoleTop;
+	//connect_type SINGLE_PHASE_CENTER_TAPPED;
+	//power_rating 400;
+	//powerC_rating 400;
+	//primary_voltage 2400;
+	//secondary_voltage 120;
+	//resistance 0.01;
+	//reactance 0.06;
+//}
 object triplex_line_configuration {
       name triplex_line_config;
       conductor_1 Name_1_0_AA_triplex;
@@ -59,4 +59,34 @@ object triplex_line_conductor {
 }
 
 
+//15KVA transformer
+//resistance = Full load - no load / 15kva
+//210 divided by 15000 is 0.014
+//impedance is 2% so 
+// sqrt(0.02**2+0.014**2) is 0.0244
 
+
+//object transformer_configuration {
+	//name PoleTop;
+	//connect_type SINGLE_PHASE_CENTER_TAPPED;
+	//power_rating 15;
+	//powerC_rating 15;
+	//primary_voltage 2400;
+	//secondary_voltage 120;
+	//resistance 0.014; //new resistance value pu for 15 kva transformer
+	//reactance 0.0244; //new resistance value pu for 15kva transformer
+//}
+
+//10KVA transformer
+//resistance 
+
+object transformer_configuration {
+	name PoleTop;
+	connect_type SINGLE_PHASE_CENTER_TAPPED;
+	power_rating 10;
+	powerC_rating 10;
+	primary_voltage 2400;
+	secondary_voltage 120;
+	resistance 0.0084; //new resistance value pu for 10kva transformer
+	reactance 0.0217; //new resistance value pu for 10kva transformer
+}

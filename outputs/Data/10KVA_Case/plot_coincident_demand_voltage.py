@@ -27,7 +27,7 @@ import pandas as pd
 from matplotlib.ticker import MultipleLocator
 
 HERE = Path(__file__).resolve().parent
-CASE = "ZIP"
+CASE = "P"
 HOUSE_COLORS = {1: "#1f77b4", 2: "#ff7f0e", 3: "#2ca02c"}
 TOTAL_COLOR = "#111111"
 LIMIT_COLOR = "#d62728"
@@ -273,14 +273,14 @@ def plot_demand(data: dict) -> None:
     ax.set_ylabel("Apparent power (kVA)")
     ax.set_ylim(0, 13.0)
     ax.set_title(
-        "10 kVA Case: Coincident Demand of the Three Houses\n"
+        "10 kVA P Case: Coincident Demand of the Three Houses\n"
         "First transformer-rating exceedance and peak load marked",
         fontsize=13,
     )
     ax.legend(loc="upper left", ncol=2, fontsize=9, frameon=True)
     style_time_axis(ax, start, end)
     ax.set_xlabel("Time (2025-09-01, PDT)")
-    save_figure(fig, "10kva_coincident_demand.png")
+    save_figure(fig, "10kvaP_coincident_demand.png")
 
 
 def plot_voltage(data: dict) -> None:
@@ -345,14 +345,14 @@ def plot_voltage(data: dict) -> None:
     ax.set_ylim(118.35, 120.02)
     ax.yaxis.set_major_locator(MultipleLocator(0.25))
     ax.set_title(
-        "10 kVA Case: Transformer Low-Side Voltage\n"
+        "10 kVA P Case: Transformer Low-Side Voltage\n"
         "Maximum and minimum output voltage marked",
         fontsize=13,
     )
     ax.legend(loc="lower left", fontsize=9, frameon=True)
     style_time_axis(ax, start, end)
     ax.set_xlabel("Time (2025-09-01, PDT)")
-    save_figure(fig, "10kva_low_side_voltage.png")
+    save_figure(fig, "10kvaP_low_side_voltage.png")
 
 
 def report(data: dict) -> None:

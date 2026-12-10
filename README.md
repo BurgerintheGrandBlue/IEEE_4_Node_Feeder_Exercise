@@ -40,3 +40,7 @@ For each test there is a relevant .py file that will analyze the data and output
 open the folder that you intend to analyze and in terminal enter:
 python {name of python file for analysis}.py
 For some cases file save or case assignments will need to be modified, those are at the top of the files
+
+## Acknowledgments
+Thank you to Soham for guidance on Gridlabd syntax and structure
+Python analysis scripts were written with the assistance of Gemini

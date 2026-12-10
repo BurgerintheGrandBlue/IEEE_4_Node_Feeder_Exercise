@@ -1,21 +1,42 @@
 # IEEE_4_Node_Feeder_Exercise
-GridLABD Version: 5.3.0
+Software Used:
+**GridLABD Version:** 5.3.0
+**Python (Post-Processing & Plotting):** Python 3 with `numpy`, `pandas`, and `matplotlib`
 
-Case Names: Z, I, P, ZIP
+ZIP Load Cases (Task 2): Z, I, P, ZIP
 
-To reproduce:
-Each case is individually set up in the main.glm. Unused cases are commented out.
-To run a Z, I, P, or ZIP case simply comment out the other cases using // before each line
-To run a test on the transformer do the same but at the bottom of the config file
-Then modify each recorder file save location for each household and transformer to:
+Transformer Verification Cases (Task 3): 15KVA_Case, 10KVA_Case (tested across Z, I, P, and ZIP)
 
-Load Case: ../outputs/Data/{Case_Type}_Case/{recorder}.csv
-replace {Case_Type} with the either Z, I, P, or ZIP
-{recorder} is the tailing part of each component indicating what component is collected
+Reproduction Steps
+1. Select the ZIP Load Case
+Open glm/main.glm. Each ZIP case is individually set up in the main.glm. Unused cases are commented out.
+Uncomment the lines for the case you want to run, and comment out the other three cases by placing // at the start of each line.
 
+2. Select the Transformer Configuration (Task 3 Only)
+Open glm/Config.glm and scroll to the PoleTop transformer_configuration blocks at the bottom of the file
+Uncomment the transformer rating you want to test (baseline 400 kVA, 15 kVA, or 10 kVA) and comment out the other configurations using //.
+3. Update Recorder Save Paths
+In glm/main.glm and glm/Household1.glm–Household3.glm, set each recorder's file property to match the active test:
+    For task 2: ../outputs/Data/{Case_Type}_Case/{recorder}.csv
+        {Case_Type}: Z, I, P, or ZIP
 
-Transformer Case: ../outputs/Data/{Transformer size}KVA_Case/{case type}_{recorder}.csv
-replace {Transformer size} with the size transformer you are testing
-replace {case type} with the either Z, I, P, or ZIP
-{recorder} is the tailing part of each component indicating what component is collected
+        {recorder}: component-specific suffix (e.g., house_1_load_profile, neighborhood_transformer)
+    For task 3:
+    ../outputs/Data/{Transformer_Size}KVA_Case/{Case_Type}_{recorder}.csv
+    {Transformer_Size}: candidate transformer rating in kVA (e.g., 15, 10)
 
+    {Case_Type}: Z, I, P, or ZIP
+
+    {recorder}: component-specific suffix (e.g., house_1_load_profile, neighborhood_transformer)
+
+4. Running the program
+From repo root run 
+cd glm
+gridlabd main.glm
+output files will land in desired test output folders
+
+5. Generating the Graphs:
+For each test there is a relevant .py file that will analyze the data and output it into the folder
+open the folder that you intend to analyze and in terminal enter:
+python {name of python file for analysis}.py
+For some cases file save or case assignments will need to be modified, those are at the top of the files

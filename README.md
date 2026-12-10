@@ -1,4 +1,4 @@
-# IEEE_4_Node_Feeder_Exercise
+# EE530 GridLAB-D Final Project by Patrick Latham and Louis Moench
 Software Used:
 **GridLABD Version:** 5.3.0
 **Python (Post-Processing & Plotting):** Python 3 with `numpy`, `pandas`, and `matplotlib`
@@ -42,5 +42,5 @@ python {name of python file for analysis}.py
 For some cases file save or case assignments will need to be modified, those are at the top of the files
 
 ## Acknowledgments
-Thank you to Soham for guidance on Gridlabd syntax and structure
+Thank you to Soham for guidance on Gridlabd syntax and structure\\
 Python analysis scripts were written with the assistance of Gemini

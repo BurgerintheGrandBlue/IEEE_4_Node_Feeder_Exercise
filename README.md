@@ -1,6 +1,6 @@
 # EE530 GridLAB-D Final Project by Patrick Latham and Louis Moench
 Software Used:
-**GridLABD Version:** 5.3.0
+**GridLABD Version:** 5.3.0\\
 **Python (Post-Processing & Plotting):** Python 3 with `numpy`, `pandas`, and `matplotlib`
 
 ZIP Load Cases (Task 2): Z, I, P, ZIP
@@ -43,4 +43,5 @@ For some cases file save or case assignments will need to be modified, those are
 
 ## Acknowledgments
 Thank you to Soham for guidance on Gridlabd syntax and structure\\
+
 Python analysis scripts were written with the assistance of Gemini

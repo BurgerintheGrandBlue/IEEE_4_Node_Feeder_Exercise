@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Cross-case plots for the P, Z, I, and ZIP load-model runs.
+"""Cross-case plots and daily energy totals for the P, Z, I, and ZIP load-model runs.
 
-Produces three figures in ./comparison_plots:
+Produces three figures and a daily energy summary CSV in ./comparison_plots:
 
 1. Coincident demand (sum of the three house real-power records) for each case,
    plus the difference of each case from the ZIP case.
@@ -9,6 +9,8 @@ Produces three figures in ./comparison_plots:
    for each case.
 3. The difference between the real power out of the substation transformer
    (measured at the substation meter) and the sum of the three house loads.
+4. Daily energy totals (kWh) for each house, total house load, substation
+   output, feeder losses, and differences relative to the ZIP case.
 """
 
 import io
@@ -105,6 +107,7 @@ def load_case(case):
 
     return {
         "timestamp": timestamps,
+        "house_powers": house_power,
         "total_power": np.sum(house_power, axis=0),
         "total_reactive_power": np.sum(house_reactive_power, axis=0),
         # Arithmetic sum of the three per-house apparent-power magnitudes.
@@ -116,6 +119,65 @@ def load_case(case):
             substation_real, substation_reactive
         ),
     }
+
+
+def integrate_energy_kwh(timestamps, power_watts):
+    """Integrate active power (in W) over timestamp intervals to kWh."""
+    if len(timestamps) < 2:
+        return 0.0
+
+    dt_hours = timestamps.diff().shift(-1).dt.total_seconds() / 3600.0
+    day_end = timestamps.iloc[0].normalize() + pd.Timedelta(days=1)
+    if timestamps.iloc[-1] >= day_end:
+        # Exclude a 0-duration trailing boundary row at 00:00 the next day.
+        dt_hours.iloc[-1] = 0.0
+    else:
+        dt_hours = dt_hours.ffill()
+
+    power_kw = np.asarray(power_watts) / 1000.0
+    return float(np.sum(power_kw * dt_hours.to_numpy()))
+
+
+def summarize_daily_energy(data):
+    """Calculate, print, and save daily energy totals (kWh) across all cases."""
+    rows = []
+    for case in CASES:
+        ts = data[case]["timestamp"]
+        h1_kwh, h2_kwh, h3_kwh = [
+            integrate_energy_kwh(ts, p) for p in data[case]["house_powers"]
+        ]
+        total_houses_kwh = integrate_energy_kwh(ts, data[case]["total_power"])
+        substation_kwh = integrate_energy_kwh(ts, data[case]["substation_power"])
+        losses_kwh = substation_kwh - total_houses_kwh
+
+        rows.append(
+            {
+                "Case": case,
+                "House 1 (kWh)": h1_kwh,
+                "House 2 (kWh)": h2_kwh,
+                "House 3 (kWh)": h3_kwh,
+                "Total Houses (kWh)": total_houses_kwh,
+                "Substation (kWh)": substation_kwh,
+                "Feeder Losses (kWh)": losses_kwh,
+            }
+        )
+
+    summary = pd.DataFrame(rows)
+    zip_row = summary.loc[summary["Case"] == "ZIP"].iloc[0]
+    summary["Houses vs ZIP (kWh)"] = (
+        summary["Total Houses (kWh)"] - zip_row["Total Houses (kWh)"]
+    )
+    summary["Substation vs ZIP (kWh)"] = (
+        summary["Substation (kWh)"] - zip_row["Substation (kWh)"]
+    )
+
+    print("\nDaily Energy Summary (kWh):")
+    print(summary.to_string(index=False, float_format=lambda x: f"{x:.3f}"))
+
+    out = OUTDIR / "daily_energy_comparison.csv"
+    summary.to_csv(out, index=False, float_format="%.4f")
+    print(f"wrote {out}")
+    return summary
 
 
 def style_time_axis(ax, start, end, show_xlabel=True):
@@ -317,6 +379,7 @@ def main():
     plot_substation_minus_loads(data)
     plot_total_complex_power(data)
     plot_house_apparent_power_sum(data)
+    summarize_daily_energy(data)
 
 
 if __name__ == "__main__":
